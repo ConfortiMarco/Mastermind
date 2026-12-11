@@ -1,32 +1,46 @@
 public class MastermindTest {
     public static void main(String[] args) {
         ScannerUtilities scannerUtilities = new ScannerUtilities();
-        String nomeGiocatore = scannerUtilities.leggiStringa("Inserisci il nome del giocatore: ");
+        String nomeGiocatore = scannerUtilities.leggiStringa("Nome giocatore: ");
         Giocatore giocatore = new Giocatore(nomeGiocatore);
-        Mastermind mastermind;
 
-        Difficolta[] opzioni = Difficolta.values();
+        boolean continua = true;
+        while (continua) {
+            Mastermind mastermind = null;
+            Difficolta[] opzioni = Difficolta.values();
 
-        System.out.println("Scegli livello di difficoltà:");
-        for (int i = 0; i < opzioni.length; i++) {
-            System.out.println((i + 1) + ". " + opzioni[i]);
+            System.out.println("\nScegli il livello di difficoltà:");
+            System.out.println("1. FACILE (4 cifre, da 1 a 4, 12 tentativi)");
+            System.out.println("2. MEDIO (4 cifre, da 1 a 6, 10 tentativi)");
+            System.out.println("3. DIFFICILE (5 cifre, da 1 a 8, 10 tentativi)");
+
+            int scelta = scannerUtilities.leggiInteroInRange("Scelta: ", 1, opzioni.length);
+
+            switch (scelta) {
+                case 1:
+                    mastermind = new Mastermind(giocatore, Difficolta.FACILE, 4, 4, 12);
+                    break;
+                case 2:
+                    mastermind = new Mastermind(giocatore, Difficolta.MEDIA, 4, 6, 10);
+                    break;
+                case 3:
+                    mastermind = new Mastermind(giocatore, Difficolta.DIFFICILE, 5, 8, 10);
+                    break;
+                default:
+                    System.out.println("Errore");
+                    break;
+            }
+
+            if (mastermind != null) {
+                mastermind.gioca();
+            }
+
+            continua = scannerUtilities.leggiConferma("\nNuova manche (s/n)? ");
         }
 
-        int scelta = scannerUtilities.leggiInteroInRange("Scelta: ", 1, opzioni.length);
-
-        switch (scelta) {
-            case 1:
-                mastermind = new Mastermind(giocatore, null, 4, 4, 12);
-                break;
-            case 2:
-                mastermind = new Mastermind(giocatore, null, 4, 6, 10);
-                break;
-            case 3:
-                mastermind = new Mastermind(giocatore, null, 5, 8, 10);
-                break;
-
-            default:
-                break;
-        }
+        giocatore.stampaStatistiche();
     }
 }
+
+
+

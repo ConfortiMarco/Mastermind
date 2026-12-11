@@ -4,14 +4,40 @@ class Giocatore {
     int mancheVinte;
     int manchePerse;
     int tentativiTotali;
-    double mediaTentativi;
+    int tentativiMancheVinte;
 
     public Giocatore(String nome) {
         this.nome = nome;
-        this.mancheGiocate = 0;
-        this.mancheVinte = 0;
-        this.manchePerse = 0;
-        this.tentativiTotali = 0;
-        this.mediaTentativi = 0.0;
+        mancheGiocate = 0;
+        mancheVinte = 0;
+        manchePerse = 0;
+        tentativiTotali = 0;
+        tentativiMancheVinte = 0;
+    }
+
+    void aggiornaStatistiche(boolean vinta, int tentativiUsati) {
+        mancheGiocate++;
+        tentativiTotali += tentativiUsati;
+        if (vinta) {
+            mancheVinte++;
+            tentativiMancheVinte += tentativiUsati;
+        } else {
+            manchePerse++;
+        }
+    }
+
+    void stampaStatistiche() {
+        System.out.println("\nStatistiche del giocatore:");
+        System.out.println("Nome: " + nome);
+        System.out.println("Manche giocate: " + mancheGiocate);
+        System.out.println("Manche vinte: " + mancheVinte);
+        System.out.println("Manche perse: " + manchePerse);
+        System.out.println("Tentativi utilizzati: " + tentativiTotali);
+        if (mancheVinte > 0) {
+            double mediaVinte = (double) tentativiMancheVinte / mancheVinte;
+            System.out.printf("Media tentativi nelle manche vinte: %.2f\n", mediaVinte);
+        } else {
+            System.out.println("Media tentativi nelle manche vinte: non disponibile");
+        }
     }
 }
