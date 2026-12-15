@@ -28,7 +28,7 @@ class ScannerUtilities {
     }
 
     int leggiInteroInRange(String messaggio, int min, int max) {
-        int valore = verificaIntero(messaggio);;
+        int valore = verificaIntero(messaggio);
         while (valore < min || valore > max) {
             System.out.println("Errore: il numero deve essere compreso tra " + min + " e " + max);
             valore = verificaIntero(messaggio);

@@ -7,7 +7,7 @@ class Giocatore {
     int tentativiMancheVinte;
 
     public Giocatore(String nome) {
-        this.nome = nome;
+        this.nome = nome.isBlank() ? "Sconosciuto" : nome;
         mancheGiocate = 0;
         mancheVinte = 0;
         manchePerse = 0;
@@ -35,7 +35,7 @@ class Giocatore {
         System.out.println("Tentativi utilizzati: " + tentativiTotali);
         if (mancheVinte > 0) {
             double mediaVinte = (double) tentativiMancheVinte / mancheVinte;
-            System.out.printf("Media tentativi nelle manche vinte: %.2f\n", mediaVinte);
+            System.out.println("Media tentativi nelle manche vinte: "+mediaVinte);
         } else {
             System.out.println("Media tentativi nelle manche vinte: non disponibile");
         }

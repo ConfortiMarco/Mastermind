@@ -51,11 +51,11 @@ class Mastermind {
 
         stampaStatoManche();
 
-        boolean indovinato = false;
+        Combinazione combInserita;
 
-        while (tentativiUsati < numTentativi && !indovinato) {
+        do {
             int[] numeriInseriti = scanner.leggiCombinazione("Combinazione: ", cifre, numMax);
-            Combinazione combInserita = new Combinazione(numeriInseriti);
+            combInserita = new Combinazione(numeriInseriti);
 
             if (combinazioneGiaUsata(combInserita)) {
                 System.out.println("Combinazione già utilizzata. Riprova.");
@@ -68,18 +68,15 @@ class Mastermind {
 
             stampaStatoManche();
 
-            if (combInserita.ugualeA(combinazione)) {
-                indovinato = true;
-            }
-        }
+        } while (tentativiUsati < numTentativi && !combInserita.ugualeA(combinazione)) ;
 
-        if (indovinato) {
+        if (tentativiUsati <= numTentativi && combInserita.ugualeA(combinazione)) {
             System.out.println("Complimenti " + giocatore.nome + "! Hai indovinato in " + tentativiUsati + " tentativi.");
         } else {
             System.out.println("Tentativi esauriti! Hai perso questa manche.");
         }
         System.out.println("Combinazione segreta: " + combinazione.comeTesto());
 
-        giocatore.aggiornaStatistiche(indovinato, tentativiUsati);
+        giocatore.aggiornaStatistiche(tentativiUsati <= numTentativi && combInserita.ugualeA(combinazione), tentativiUsati);
     }
 }

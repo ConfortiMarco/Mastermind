@@ -4,8 +4,7 @@ public class MastermindTest {
         String nomeGiocatore = scannerUtilities.leggiStringa("Nome giocatore: ");
         Giocatore giocatore = new Giocatore(nomeGiocatore);
 
-        boolean continua = true;
-        while (continua) {
+        do {
             Mastermind mastermind = null;
             Difficolta[] opzioni = Difficolta.values();
 
@@ -34,9 +33,7 @@ public class MastermindTest {
             if (mastermind != null) {
                 mastermind.gioca();
             }
-
-            continua = scannerUtilities.leggiConferma("\nNuova manche (s/n)? ");
-        }
+        } while (scannerUtilities.leggiConferma("\nNuova manche (s/n)? "));
 
         giocatore.stampaStatistiche();
     }
