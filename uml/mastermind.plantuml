@@ -1,0 +1,79 @@
+@startuml Mastermind
+skinparam classAttributeIconSize 0
+
+enum Difficolta{
+    FACILE
+    MEDIO
+    DIFFICILE
+}
+
+class Combinazione{
+    +combinazione: int[]
+
+    +Combinazione(int cifre)
+    +Combinazione(int[] combinazione)
+
+    +generaCombinazione(int numMax): void
+    +confrontaCombinazione(Combinazione altra): String
+    +ugualeA(Combinazione altra): boolean
+    +comeTesto(): String
+
+}
+
+class ScannerUtilities {
+    +scanner: Scanner
+
+    +verificaIntero(String messaggio): int
+    +leggiStringa(String messaggio): String
+    +leggiInternoInRange(String messaggio, int min, int max): int
+    +leggiConferma(String messaggio): boolean
+    +leggiCombinazione(String messaggio, int cifre, int numMax): int[]
+    +verificaCombinazione(String combinazioneInserita, int cifre, int numMax): int[]
+}
+
+class Giocatore {
+    +nome: String
+    +mancheGiocate: int
+    +mancheVinte: int
+    +manchePerse: int
+    +tentativiTotali: int
+    +tentativiMancheVinte: int
+
+    +Giocatore(String nome)
+
+    +aggionraStatistiche(boolean vinta, int tentativi): void
+    +stampaStatistiche(): void
+}
+
+class Tentativo {
+    +combinazione: Combinazione
+    +indizi: String
+
+    +Tentativo(Combinazione combinazione, String inidizi)
+}
+
+class Mastermind {
+    +giocatore: Giocatore
+    +difficolta: Difficolta
+    +combinazione: Combinazione
+    +tentativi: Tentativo[]
+    +numTentativi: int
+    +tentativiUsati: int
+    +cifre: int
+    +numMax: int
+    +scanner:ScannerUtilities
+
+    +Mastermind(Giocatore giocatore, Difficolta difficolta, int cifre, int numMax, int numTentativi)
+
+    +combinazioneGiaUsata(Combinazione nuova): boolean
+    +stampaStatoManche(): void
+    +gioca(): void
+}
+
+Tentativo <-- Combinazione
+Mastermind <-- Giocatore
+Mastermind <-- Combinazione
+Mastermind <-- ScannerUtilities
+Mastermind <-- "n" Tentativo
+
+@enduml
