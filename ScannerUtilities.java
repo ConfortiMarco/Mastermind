@@ -1,5 +1,15 @@
 import java.util.Scanner;
-
+/**
+ * 
+ * La classe ScannerUtilities ha lo scopo di operare con gli input dell'utente.
+ * Controlla, per esempio, l'inserimento di un intero o di una stringa finch'essa non
+ * è effettivamente non vuota.
+ * 
+ * @author Paolo Carnelli
+ * @author Marco Conforti
+ * @version 23.12.2026
+ * 
+ */
 class ScannerUtilities {
     Scanner scanner = new Scanner(System.in);
 
@@ -76,7 +86,7 @@ class ScannerUtilities {
                 return null;
             }
 
-            int cifra = Character.getNumericValue(c);
+            int cifra = Integer.parseInt(String.valueOf(c));
             if (cifra < 1 || cifra > numMax) {
                 System.out.println("Combinazione non valida. Inserisci " + cifre + " cifre da 1 a " + numMax + ".");
                 return null;

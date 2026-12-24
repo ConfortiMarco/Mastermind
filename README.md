@@ -121,3 +121,8 @@ Mastermind/
 │
 ├── README.md
 └── .gitignore
+```
+
+## Test
+
+I test effettuati sono documentati nel file [File Excel dei test](https://supsi-my.sharepoint.com/:x:/g/personal/marco_conforti_supsi_ch/cQrXzlIeC-7OS5skKZC0ODJ2EgUByV_PGjkN5KZ-FiIktml54g).

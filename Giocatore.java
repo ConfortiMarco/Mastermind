@@ -1,3 +1,14 @@
+/**
+ * 
+ * La classe Giocatore ha il combito di mantenere tutto le informazioni
+ * riguardanti l'utente come nome, manche giocate, manche vinte, ecc...
+ * La classe ha anche il compito di aggiornare e stamper le informazioni.
+ * 
+ * @author Paolo Carnelli
+ * @author Marco Conforti
+ * @version 23.12.2026
+ * 
+ */
 class Giocatore {
     String nome;
     int mancheGiocate;

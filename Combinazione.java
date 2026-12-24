@@ -1,3 +1,14 @@
+/**
+ * 
+ * La classe Combinazione ha il compito di gestire i vari tipi di combinazinone,
+ * serve per esempio a generare la combinazione da giocare o a confrontare 
+ * delle combinazioni per poi dare gli indizi.
+ * 
+ * @author Paolo Carnelli
+ * @author Marco Conforti
+ * @version 23.12.2026
+ * 
+ */
 class Combinazione {
     int[] combinazione;
 

@@ -1,3 +1,13 @@
+/**
+ * 
+ * La classe Mastermind ha il compito di unire tutte le altre classi e
+ * di far funzionare effettivamente il gioco. 
+ * 
+ * @author Paolo Carnelli
+ * @author Marco Conforti
+ * @version 23.12.2026
+ * 
+ */
 class Mastermind {
     Giocatore giocatore;
     Difficolta difficolta;
@@ -70,13 +80,13 @@ class Mastermind {
 
         } while (tentativiUsati < numTentativi && !combInserita.ugualeA(combinazione)) ;
 
-        if (tentativiUsati <= numTentativi && combInserita.ugualeA(combinazione)) {
+        if (combInserita.ugualeA(combinazione)) {
             System.out.println("Complimenti " + giocatore.nome + "! Hai indovinato in " + tentativiUsati + " tentativi.");
         } else {
             System.out.println("Tentativi esauriti! Hai perso questa manche.");
         }
         System.out.println("Combinazione segreta: " + combinazione.comeTesto());
 
-        giocatore.aggiornaStatistiche(tentativiUsati <= numTentativi && combInserita.ugualeA(combinazione), tentativiUsati);
+        giocatore.aggiornaStatistiche(combInserita.ugualeA(combinazione), tentativiUsati);
     }
 }

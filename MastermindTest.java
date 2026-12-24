@@ -1,3 +1,11 @@
+/**
+ * 
+ * La classe Mastermind e' dove si testa effettivamente il gioco.
+ * 
+ * @author Paolo Carnelli
+ * @author Marco Conforti
+ * 
+ */
 public class MastermindTest {
     public static void main(String[] args) {
         ScannerUtilities scannerUtilities = new ScannerUtilities();
